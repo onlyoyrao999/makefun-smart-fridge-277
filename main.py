@@ -9,6 +9,9 @@ def validate(text, limit=180):
     assert text.strip(), "entry must not be blank"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert 1 <= len(text) <= limit, f"entry must be 1-{limit} characters"
+    # Premise check: fourth opening and 2 AM must both be explicit.
+    assert "Fourth" in text and "2 AM" in text, "premise missing"
+    assert text.endswith("?"), "punchline should land as the closing question"
     return text
 
 
